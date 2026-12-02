@@ -22,6 +22,8 @@ secondary_metrics = ["hd95", "enhancing_lesion_sensitivity", "lesion_false_posit
 
 [vlm]
 pretrained_required = true
+manual_finetuning_required = true
+finetuning_config = "configs/finetune_v2.toml"
 candidate_families = ["M3D-CLIP", "Med3DVLM", "M3D-LaMed"]
 primary_candidate = "GoodBaiBai88/M3D-CLIP@8c4555092867c7fa0956329c351247770dbfd467"
 remote_code_execution_allowed = false

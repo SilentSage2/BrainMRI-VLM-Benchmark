@@ -69,10 +69,12 @@ eligible only after recording the exact code and weight revisions, licenses, tra
 overlap risk, input geometry, memory estimate, and whether four registered MRI contrasts
 can be represented without giving it less information than the modular comparator.
 
-The preferred compute-bounded design freezes a pretrained 3D vision encoder and trains a
-small multi-contrast adapter plus task heads. A full 4B language model is an external
-inference baseline, not the only Phase-II path. No candidate is described as executed until
-its local checkpoint hash and run artifact exist.
+The compute-bounded design now requires a manual fine-tuning ladder: frozen linear probe,
+LoRA on audited attention projections, and (only if justified) the final encoder block
+partially unfrozen. Each level retains the same multi-contrast adapter, task heads, splits,
+and endpoint. A full 4B language model is an external inference baseline, not the only
+Phase-II path. No candidate is described as executed or fine-tuned until its local checkpoint
+hash, gradient audit, and run artifact exist. See `docs/MANUAL_FINETUNING_PLAN.md`.
 
 The first candidate is now fixed as M3D-CLIP revision
 `8c4555092867c7fa0956329c351247770dbfd467`. Direct remote-code execution is prohibited;

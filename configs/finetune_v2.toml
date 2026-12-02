@@ -1,0 +1,52 @@
+protocol = "phase2-manual-finetuning-20261202"
+status = "implementation-ready-pretrained-weights-not-yet-executed"
+base_model = "GoodBaiBai88/M3D-CLIP"
+base_revision = "8c4555092867c7fa0956329c351247770dbfd467"
+split_seed = 20260914
+retired_phase1_subjects_allowed = false
+
+[curriculum]
+stages = ["frozen_linear_probe", "lora", "partial_last_block"]
+selection_metric = "validation_balanced_answer_accuracy"
+primary_comparison = "lora_minus_frozen_linear_probe"
+repeat_seeds = [20260914, 20260915, 20260916]
+
+[lora]
+rank = 8
+alpha = 16.0
+dropout = 0.05
+target_projection_types = ["attention_query", "attention_key", "attention_value", "attention_output"]
+train_task_heads = true
+save_base_weights = false
+
+[optimization]
+optimizer = "AdamW"
+head_learning_rate = 1e-4
+lora_learning_rate = 2e-5
+weight_decay = 0.01
+gradient_clip_norm = 1.0
+mixed_precision = "bf16-if-supported"
+early_stopping_metric = "validation_balanced_answer_accuracy"
+early_stopping_patience = 3
+maximum_epochs = 20
+
+[required_logging]
+fields = [
+  "git_commit",
+  "base_checkpoint_sha256",
+  "split_fingerprint",
+  "seed",
+  "trainable_parameter_count",
+  "peak_memory_mb",
+  "epoch_wall_seconds",
+  "train_loss",
+  "validation_loss",
+  "validation_balanced_answer_accuracy",
+]
+
+[gates]
+one_batch_overfit_before_full_run = true
+frozen_base_gradient_check = true
+visual_dependence_ablation = true
+question_only_control = true
+new_external_test_before_claim = true

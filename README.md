@@ -16,6 +16,9 @@ broader comparison claim.
 The first pretrained path is pinned to a safetensors-only M3D-CLIP revision; its remote code
 has been audited but neither weights nor outcomes are claimed yet. See the
 [Phase II pretrained-model audit](docs/PRETRAINED_VLM_AUDIT_V2.md).
+Phase II also includes a plain-PyTorch [manual fine-tuning track](docs/MANUAL_FINETUNING_PLAN.md)
+covering a frozen probe, LoRA, and controlled partial unfreezing; no fine-tuning result is
+claimed until the pinned weights and run artifacts exist.
 
 ## Research question
 
