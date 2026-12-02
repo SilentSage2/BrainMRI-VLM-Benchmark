@@ -1,6 +1,7 @@
 # Phase II Credible-Baseline Protocol
 
-Status: **design gate opened 2026-09-15; no Phase II model outcome inspected**.
+Status: **design gate opened 2026-09-15; M3D-CLIP selected and code-audited on 2026-12-02;
+no Phase II model outcome inspected**.
 
 ## Why Phase II is necessary
 
@@ -72,6 +73,11 @@ The preferred compute-bounded design freezes a pretrained 3D vision encoder and 
 small multi-contrast adapter plus task heads. A full 4B language model is an external
 inference baseline, not the only Phase-II path. No candidate is described as executed until
 its local checkpoint hash and run artifact exist.
+
+The first candidate is now fixed as M3D-CLIP revision
+`8c4555092867c7fa0956329c351247770dbfd467`. Direct remote-code execution is prohibited;
+the integration must load only pinned safetensors through an audited local architecture.
+See `docs/PRETRAINED_VLM_AUDIT_V2.md`.
 
 Required controls remain question-only, image-only where meaningful, answer-only fusion,
 unconditional spatial auxiliary, and question-conditioned grounding. Balanced accuracy is

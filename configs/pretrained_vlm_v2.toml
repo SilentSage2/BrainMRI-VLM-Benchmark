@@ -1,0 +1,65 @@
+protocol = "phase2-pretrained-vlm-selection-20261202"
+status = "primary-selected-code-audited-weights-not-downloaded"
+selection_date = "2026-12-02"
+
+[primary]
+name = "M3D-CLIP"
+model_id = "GoodBaiBai88/M3D-CLIP"
+revision = "8c4555092867c7fa0956329c351247770dbfd467"
+license = "apache-2.0"
+repository_size_bytes = 1190000000
+safetensors_size_bytes = 792000000
+input_shape = [1, 32, 256, 256]
+patch_shape = [4, 16, 16]
+hidden_size = 768
+parameter_scale = "0.2B"
+four_contrast_strategy = "shared frozen encoder applied sequentially to FLAIR/T1/T1GD/T2"
+fusion_strategy = "trainable masked multi-contrast adapter with modality identities"
+remote_code_required_by_upstream = true
+remote_code_execution_allowed = false
+weight_format_allowed = "safetensors"
+pickle_weight_allowed = false
+weights_downloaded = false
+weights_sha256 = ""
+
+[[primary.audited_code_files]]
+path = "config.json"
+sha256 = "2c9060ca9613233d25b6b19c3f525465402dbc5b1952ce2f4dfe56b5e89edf65"
+
+[[primary.audited_code_files]]
+path = "configuration_m3d_clip.py"
+sha256 = "a1719483256c232fc283ad512337b00d518dd294bcefb3ffa63621a3693f9562"
+
+[[primary.audited_code_files]]
+path = "modeling_m3d_clip.py"
+sha256 = "710a7c3835a07c5b42e7ab9f491ac25b14bff31c8409911014ea00d8ea543c15"
+
+[[alternatives]]
+name = "Decipher-MR"
+status = "rejected-unavailable-weights"
+reason = "MRI-specific and scientifically attractive, but pretrained weights are not public"
+
+[[alternatives]]
+name = "Med3DVLM DCFormer-SigLIP"
+status = "secondary-after-primary"
+reason = "public 0.2B encoder and MIT code, but sparse model card and a separate integration stack"
+
+[[alternatives]]
+name = "M3D-LaMed-Phi-3-4B"
+status = "external-inference-only"
+reason = "4B single-volume model is not the compute-bounded four-contrast development backbone"
+
+[execution_gates]
+minimum_free_disk_gb_before_download = 8
+minimum_free_disk_gb_before_feature_cache = 20
+download_to_system_disk_allowed_now = false
+local_cpu_smoke_only = true
+gpu_required_for_full_feature_extraction = true
+new_external_or_blind_test_required = true
+retired_phase1_subjects_allowed = false
+
+[claim_limits]
+foundation_model_executed = false
+pretrained_encoder_executed = false
+medical_vlm_superiority_allowed = false
+clinical_claim_allowed = false

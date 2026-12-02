@@ -13,6 +13,9 @@ The [Phase II protocol](docs/PHASE2_PROTOCOL.md) now treats that result as a com
 pilot. It requires nnU-Net v2, an actually executed pretrained medical VLM/encoder, a
 non-mask-deterministic language track, and a new external or blind test set before any
 broader comparison claim.
+The first pretrained path is pinned to a safetensors-only M3D-CLIP revision; its remote code
+has been audited but neither weights nor outcomes are claimed yet. See the
+[Phase II pretrained-model audit](docs/PRETRAINED_VLM_AUDIT_V2.md).
 
 ## Research question
 

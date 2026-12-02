@@ -1,5 +1,5 @@
 protocol = "phase2-credible-baselines-20260915"
-status = "design-only-no-phase2-outcomes"
+status = "primary-pretrained-encoder-selected-no-phase2-outcomes"
 split_seed = 20260914
 development_train_subjects = 337
 development_validation_subjects = 81
@@ -22,7 +22,10 @@ secondary_metrics = ["hd95", "enhancing_lesion_sensitivity", "lesion_false_posit
 
 [vlm]
 pretrained_required = true
-candidate_families = ["M3D-LaMed", "M3D-CLIP", "Med3DVLM"]
+candidate_families = ["M3D-CLIP", "Med3DVLM", "M3D-LaMed"]
+primary_candidate = "GoodBaiBai88/M3D-CLIP@8c4555092867c7fa0956329c351247770dbfd467"
+remote_code_execution_allowed = false
+safetensors_only = true
 four_contrast_input_required = true
 primary_metric = "balanced_answer_accuracy"
 required_controls = [
